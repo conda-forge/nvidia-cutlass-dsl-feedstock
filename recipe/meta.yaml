@@ -1,5 +1,5 @@
 {% set name = "nvidia_cutlass_dsl" %}
-{% set version = "4.8.1" %}
+{% set version = "4.9.0.dev1" %}
 {% set arm_variant_type = arm_variant_type | default("sbsa") %}
 {% set cuda_compiler_version = cuda_compiler_version | default("None") %}
 {% set cuda_major = cuda_compiler_version.split(".")[0] %}
@@ -27,20 +27,20 @@ package:
 
 source:
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/linux-x86_64/nvidia_cutlass_dsl-linux-x86_64-{{ version }}_cuda12-archive.tar.xz"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("12")]
-    sha256: "1cde7985d91fbdd5b316dad7237ccc6ce7aeed03f2b9bd75fcc2f8a9ace12488"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("12")]
+    sha256: "2532752ddaeb286b737f4bb788585b5f897af9a03e7b91088448291f69aa7e9a"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("12")]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/linux-x86_64/nvidia_cutlass_dsl-linux-x86_64-{{ version }}_cuda13-archive.tar.xz"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("13")]
-    sha256: "b134178485cf928e25a52649da438855eae90487752c9c1f30ee79a4b937ab21"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("13")]
+    sha256: "cec4705d08f0df09994a3da92edeee90c247b5663e0e37984372bfad12094130"  # [linux and x86_64 and (cuda_compiler_version or "").startswith("13")]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/linux-sbsa/nvidia_cutlass_dsl-linux-sbsa-{{ version }}_cuda12-archive.tar.xz"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("12") and arm_variant_type == "sbsa"]
-    sha256: "8f0c8bb8b38206151d7f03aef2befc9a24f1667cb936eed5f2a7bcf027196279"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("12") and arm_variant_type == "sbsa"]
+    sha256: "47d37f558bf8e745b955c55b19d85f8dac5b471aab6e68c91bf578ef91e33de6"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("12") and arm_variant_type == "sbsa"]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/linux-sbsa/nvidia_cutlass_dsl-linux-sbsa-{{ version }}_cuda13-archive.tar.xz"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("13") and arm_variant_type == "sbsa"]
-    sha256: "b2e1fb7feadf954b9492525bc2d023bb3d0b171a3f1c7aeb81b2a3bd3120a349"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("13") and arm_variant_type == "sbsa"]
+    sha256: "ed282d6dafbaff36c7263799709b95d9e33e6211bc8ec4ee77198d80b3c52807"  # [linux and aarch64 and (cuda_compiler_version or "").startswith("13") and arm_variant_type == "sbsa"]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/windows-x86_64/nvidia_cutlass_dsl-windows-x86_64-{{ version }}_cuda12-archive.zip"  # [win and x86_64 and (cuda_compiler_version or "").startswith("12")]
-    sha256: "f762654f0c795a32c858a46f741bebc80f3ab0bf605f7fcd38e5eea046e124bc"  # [win and x86_64 and (cuda_compiler_version or "").startswith("12")]
+    sha256: "da5eddf8ff73cae8494f83ee3313073b58b22c0a73b8908b72bae28bbb74122b"  # [win and x86_64 and (cuda_compiler_version or "").startswith("12")]
   - url: "https://developer.download.nvidia.com/compute/nvidia-cutlass-dsl/redist/nvidia_cutlass_dsl/windows-x86_64/nvidia_cutlass_dsl-windows-x86_64-{{ version }}_cuda13-archive.zip"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
-    sha256: "e9049aaee440dc9f5c81e0fdfa46dc397c77937652f32d96eacae82cb438c3e8"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
+    sha256: "695c04161ee26b9e5d9e39976ea48445038d98367d8773dda410cddc1cad6513"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
 
 build:
-  number: 1
+  number: 0
   skip: true  # [not (linux64 or aarch64 or win64) or cuda_compiler_version in ("None", "") or (win and is_freethreading)]
 
 requirements:
@@ -167,7 +167,7 @@ outputs:
 
   # Python code + the CPython-ABI-specific extension module; one per python and CTK.
   - name: nvidia-cutlass-dsl
-    script: install_cutlass_dsl.sh   # [not win]
+    script: install_cutlass_dsl.sh  # [not win]
     script: install_cutlass_dsl.bat  # [win]
     build:
       string: "py{{ py_tag }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}"
