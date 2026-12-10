@@ -37,7 +37,7 @@ source:
 
 build:
   number: 2
-  skip: true  # [not (linux64 or aarch64 or win64) or cuda_compiler_version in ("None", "") or (win and is_freethreading)]
+  skip: true  # [not (linux64 or aarch64 or win64) or cuda_compiler_version in ("None", "")]
 
 requirements:
   build:
@@ -166,6 +166,8 @@ outputs:
     script: install_cutlass_dsl.sh   # [not win]
     script: install_cutlass_dsl.bat  # [win]
     build:
+      # protobuf is not available for free-threaded python on Windows.
+      skip: true  # [win and (python or "").endswith("t")]
       # 3.14 and 3.14t both have py == 314, so the t comes from the python
       # variant (3.14.* *_cp314t). Keep this expression here, inside the
       # output. If the top level of this file reads the python variant (a set
