@@ -17,10 +17,6 @@
 {% set cuda_bindings_min = "12.8" %}
 {% set protobuf_min = "4.21.12" %}
 
-# 3.14 and 3.14t both report py == 314; the `python` variant carries the ABI
-# build string (`3.14.* *_cp314t`)
-{% set py_tag = py ~ ("t" if (python | default("")).endswith("t") else "") %}
-
 package:
   name: nvidia-cutlass-dsl-split
   version: {{ version }}
@@ -40,8 +36,8 @@ source:
     sha256: "e9049aaee440dc9f5c81e0fdfa46dc397c77937652f32d96eacae82cb438c3e8"  # [win and x86_64 and (cuda_compiler_version or "").startswith("13")]
 
 build:
-  number: 1
-  skip: true  # [not (linux64 or aarch64 or win64) or cuda_compiler_version in ("None", "") or (win and is_freethreading)]
+  number: 2
+  skip: true  # [not (linux64 or aarch64 or win64) or cuda_compiler_version in ("None", "")]
 
 requirements:
   build:
@@ -170,7 +166,14 @@ outputs:
     script: install_cutlass_dsl.sh   # [not win]
     script: install_cutlass_dsl.bat  # [win]
     build:
-      string: "py{{ py_tag }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}"
+      # protobuf is not available for free-threaded python on Windows.
+      skip: true  # [win and (python or "").endswith("t")]
+      # 3.14 and 3.14t both have py == 314, so the t comes from the python
+      # variant (3.14.* *_cp314t). Keep this expression here, inside the
+      # output. If the top level of this file reads the python variant (a set
+      # statement counts too), conda-smithy gives each python version its own
+      # CI job.
+      string: "py{{ py }}{{ 't' if (python | default('')).endswith('t') else '' }}h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}"
       missing_dso_whitelist:
         - "*libcuda.so*"              # driver, not provided by any conda package
       ignore_run_exports:
