@@ -2,3 +2,7 @@ c_stdlib_version:          # [linux]
   - None                   # [linux]
   - "2.28"                 # [linux]
   - "2.28"                 # [linux]
+# Pre-releases go to the nvidia-cutlass-dsl_dev label, never to main. This
+# setting belongs only on the dev branch.
+channel_targets:
+  - conda-forge nvidia-cutlass-dsl_dev
